@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: finalpantasy <finalpantasy@users.noreply.github.com>
+Subject: [PATCH] Runtime: callback after a written file closes
+
+---
 diff --git a/platforms/win32/src/win32/kernel32_file.cpp b/platforms/win32/src/win32/kernel32_file.cpp
 index 2aba2e4..6282c81 100644
 --- a/platforms/win32/src/win32/kernel32_file.cpp

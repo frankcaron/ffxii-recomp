@@ -47,7 +47,7 @@ What works, tested on the owner's Steam copy:
 
 - Boot to the title screen, the opening movie, New Game, and Load Game with existing Steam saves.
 - Field play, talking to NPCs, menus, battles, cutscenes with subtitles, and autosaves.
-- The Windows build runs on the real GPU through the system D3D11. The Linux/WSL build runs headless through DXVK.
+- The Windows build runs on the real GPU through the system D3D11. The Linux/WSL build runs headless through DXVK. On macOS, the Windows build may run through Apple's Game Porting Toolkit (untested; see Building, macOS).
 - **60 fps** held through heavy multi-enemy fights.
 - **High frame rates at normal game speed:** `--fps 120`, 144, 165, 240 or any rate from 60 up. The game updates every displayed frame and keeps 60 ticks a second. These are real updates, not interpolated frames. You can also pick the rate in Config > Graphics Settings > Frame Rate Limit.
 - Audio output, keyboard, mouse and XInput pads.
@@ -95,10 +95,14 @@ Format notes: [VBF archive](analysis/formats/vbf.md), [game text](analysis/forma
 
 You need the Steam `FFXII_TZA.exe` 1.0.4.0 with SHA-256 `73461d0896204b1c259c52f61aef4efbc95a2ffc388cadb36493d5d1d89721f8`. Other versions will not lift correctly.
 
-1. **SwARc with this project's patches.** Clone SwARc next to this repository as `../ref/SwARc`, check out upstream commit `9170ecc`, and apply the series: `git am ../../final-fantasy-xii/patches/swarc/*.patch`. You can point `SWARC_DIR` at another location.
+1. **SwARc with this project's patches.** Clone SwARc next to this repository as `../ref/SwARc`, check out upstream commit `9170ecc`, and apply the series: `git am ../../ffxii-recomp/patches/swarc/*.patch` (from `../ref/SwARc`). You can point `SWARC_DIR` at another location.
 2. **Lift (Linux or WSL2).** Build SwARc's `recomp_lift`, then run `FFXII_EXE=/path/to/FFXII_TZA.exe tools/lift_ffxii.sh`. It reads the function maps in `analysis/maps/` and writes about 580 MB of C++ to `generated/full/`, which stays out of git.
 3. **Build the runtime (Windows).** In MSYS2 UCRT64 with clang, run `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRECOMP_LLVM_ROOT=<msys64>/ucrt64`, then `ninja -C build ffxii_recomp`. A full build of the generated code takes 45 to 60 minutes. The exe links its runtime statically and imports only system DLLs. For WebAssembly mods, add `-DFFXII_WASMTIME_DIR=<unpacked Wasmtime 51 mingw C API>`.
 4. Run `ffxii_recomp.exe --game-dir "<Steam>/steamapps/common/FINAL FANTASY XII THE ZODIAC AGE"`.
+
+### macOS
+
+There is no native macOS build yet: the game draws with D3D11 geometry shaders, and no Vulkan driver on macOS supports them, so DXVK cannot run it there. Until the project's own renderer exists, the Windows build can run on Apple silicon through Apple's Game Porting Toolkit: Wine runs the exe, Rosetta 2 translates it, and D3DMetal translates D3D11 to Metal. `tools/macos/run-gptk.sh --check --game-dir PATH` checks the setup; [tools/macos/README.md](tools/macos/README.md) has the steps. This path has not yet been tested on a Mac.
 
 ## Repository layout
 

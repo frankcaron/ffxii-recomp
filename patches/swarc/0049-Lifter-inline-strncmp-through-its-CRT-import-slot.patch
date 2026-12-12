@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: finalpantasy <finalpantasy@users.noreply.github.com>
+Subject: [PATCH] Lifter: inline strncmp through its CRT import slot
+
+---
 diff --git a/tools/lifter_x86/emit.cpp b/tools/lifter_x86/emit.cpp
 index f63c02d..e030ee3 100644
 --- a/tools/lifter_x86/emit.cpp
