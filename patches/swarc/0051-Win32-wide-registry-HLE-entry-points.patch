@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: finalpantasy <finalpantasy@users.noreply.github.com>
+Subject: [PATCH] Win32: wide registry HLE entry points
+
+---
 diff --git a/platforms/win32/src/win32/advapi32.cpp b/platforms/win32/src/win32/advapi32.cpp
 index d253d66..3a43c00 100644
 --- a/platforms/win32/src/win32/advapi32.cpp

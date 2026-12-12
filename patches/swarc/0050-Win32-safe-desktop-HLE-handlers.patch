@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: finalpantasy <finalpantasy@users.noreply.github.com>
+Subject: [PATCH] Win32: safe desktop HLE handlers
+
+---
 diff --git a/platforms/win32/CMakeLists.txt b/platforms/win32/CMakeLists.txt
 index 1061471..06c9153 100644
 --- a/platforms/win32/CMakeLists.txt
